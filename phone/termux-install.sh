@@ -3,19 +3,22 @@
 # 用法：在 Termux 里 cd 到仓库根目录后执行:  sh phone/termux-install.sh
 set -e
 
+# 国内网络走清华 PyPI 镜像，避免直连超时
+PIP_MIRROR='-i https://pypi.tuna.tsinghua.edu.cn/simple'
+
 echo '=== 更新软件源 ==='
 pkg update -y
 
 echo '=== 安装 Python / git / pillow ==='
 pkg install -y python git python-pillow clang || pkg install -y python git
-python -c 'import PIL' 2>/dev/null || pip install --no-cache-dir pillow
+python -c 'import PIL' 2>/dev/null || pip install $PIP_MIRROR --no-cache-dir pillow
 
 echo '=== 安装编译工具链（pyyaml 在安卓上需要源码编译） ==='
-pip install --no-cache-dir setuptools wheel
-pip install --no-cache-dir --no-build-isolation pyyaml
+pip install $PIP_MIRROR --no-cache-dir setuptools wheel
+pip install $PIP_MIRROR --no-cache-dir --no-build-isolation pyyaml
 
 echo '=== 安装其余 Python 依赖 ==='
-pip install --no-cache-dir flask requests tzdata oss2 lunar-python icalendar recurring-ical-events gunicorn
+pip install $PIP_MIRROR --no-cache-dir flask requests tzdata oss2 lunar-python icalendar recurring-ical-events gunicorn
 
 echo '=== 准备数据目录与开机自启 ==='
 cd $HOME/kindle-calendar
