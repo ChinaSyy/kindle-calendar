@@ -1,0 +1,256 @@
+{% from "_brand.html" import brand_icon, brand_head %}
+<!DOCTYPE html>
+<html lang="{{ view.html_lang }}" {% if view.theme %}data-theme="{{ view.theme }}"{% endif %}>
+<head>
+{{ brand_head() }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ view.title }}</title>
+<style>
+  :root {
+    --ink: #1a1814;
+    --mid: #5e584f;
+    --faint: #8a8378;
+    --line: #ddd6cb;
+    --paper: #f3efe7;
+    --card: #fffdf9;
+    --accent: #8c3b2a;
+  }
+  html { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; accent-color: var(--ink); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 80% -10%, #efe6d4 0%, transparent 55%),
+      var(--paper);
+    font: 16px/1.55 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  a { color: inherit; }
+  .nav, main, .foot {
+    width: min(760px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+  .nav, .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav { padding: 22px 0 8px; flex-wrap: wrap; }
+  .brand-icon { flex: none; }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+    font-size: 18px;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    text-decoration: none;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .btn.compact { min-height: 34px; padding: 0 12px; font-size: 13px; }
+  button.btn { cursor: pointer; font: 13px/1 inherit; color: inherit; }
+  .btn:focus-visible, .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  h1 {
+    margin: 12px 0 8px;
+    font-family: "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .lede, .note, .aside { color: var(--mid); }
+  .aside { font-size: 14px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-family: "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  dl { margin: 0; display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: minmax(8.5em, 11em) 1fr; gap: 12px; }
+  dt { color: var(--faint); }
+  dd { margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair ul { margin: 0; padding-left: 1.2em; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .wrap { overflow-x: auto; }
+  .quote { margin: 0; font-size: 18px; }
+  .quote span { display: block; margin-top: 6px; color: var(--faint); font-size: 14px; }
+  .more { color: var(--accent); }
+  details { margin: 12px 0 20px; }
+  summary { cursor: pointer; color: var(--mid); }
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, "Courier New", monospace;
+  }
+  .foot { padding: 8px 0 28px; color: var(--faint); font-size: 13px; }
+  .foot a { color: var(--mid); }
+  @media (max-width: 640px) {
+    .row, .pair { grid-template-columns: 1fr; gap: 4px; }
+  }
+  /* dark：手动选择与系统跟随共用同一组值 */
+  html[data-theme="dark"] {
+    --ink: #f3efe7;
+    --mid: #c8bfb2;
+    --faint: #9a9186;
+    --line: #3a342c;
+    --paper: #1a1814;
+    --card: #242019;
+    --accent: #e0a090;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      --ink: #f3efe7;
+      --mid: #c8bfb2;
+      --faint: #9a9186;
+      --line: #3a342c;
+      --paper: #1a1814;
+      --card: #242019;
+      --accent: #e0a090;
+    }
+  }
+  html[data-theme="dark"] body { background: var(--paper); }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) body { background: var(--paper); }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <a class="mark" href="/">{{ brand_icon() }}{{ view.mark }}</a>
+    <div class="nav-actions">
+      <button class="btn compact" id="theme-btn" type="button" title="{{ view.theme_to_dark }}">☾</button>
+      <a class="btn compact" href="{{ view.switch_href }}">{{ view.switch_label }}</a>
+      {% if view.raw_href %}<a class="btn compact" href="{{ view.raw_href }}">⤓ {{ view.raw_label }}</a>{% endif %}
+      <a class="btn compact" href="/">← {{ view.home_label }}</a>
+    </div>
+  </header>
+  <main>
+    <h1>{{ view.title }}</h1>
+    {% if view.lede %}<p class="lede">{{ view.lede }}</p>{% endif %}
+    {% if view.aside %}<p class="aside">{{ view.aside }}</p>{% endif %}
+    {% for block in view.blocks %}
+      {% if block.type == "facts" %}
+      <section>
+        {% if block.title %}<h2>{{ block.title }}</h2>{% endif %}
+        <dl>
+          {% for row in block.rows %}
+          <div class="row">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </section>
+      {% elif block.type == "pair" %}
+      <section>
+        <div class="pair">
+          <div>
+            <h2>{{ block.left_title }}</h2>
+            {% if block.left %}
+            <ul>{% for item in block.left %}<li>{{ item }}</li>{% endfor %}</ul>
+            {% else %}<p>{{ block.empty }}</p>{% endif %}
+          </div>
+          <div>
+            <h2>{{ block.right_title }}</h2>
+            {% if block.right %}
+            <ul>{% for item in block.right %}<li>{{ item }}</li>{% endfor %}</ul>
+            {% else %}<p>{{ block.empty }}</p>{% endif %}
+          </div>
+        </div>
+      </section>
+      {% elif block.type == "table" %}
+      <section>
+        <h2>{{ block.caption }}</h2>
+        <div class="wrap">
+          <table>
+            <thead>
+              <tr>{% for head in block.headers %}<th>{{ head }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+              {% for row in block.rows %}
+              <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% elif block.type == "prose" %}
+      <section>
+        <h2>{{ block.title }}</h2>
+        <p class="quote">{{ block.text }}{% if block.meta %}<span>{{ block.meta }}</span>{% endif %}</p>
+      </section>
+      {% elif block.type == "link" %}
+      <p><a class="more" href="{{ block.href }}">{{ block.label }}</a></p>
+      {% endif %}
+    {% endfor %}
+    {% if view.note %}<p class="note">{{ view.note }}</p>{% endif %}
+    {% if view.source is not none %}
+    <details>
+      <summary>{{ view.source_label }}</summary>
+      <pre>{{ view.source }}</pre>
+    </details>
+    {% endif %}
+  </main>
+  <footer class="foot">
+    <span>{{ view.foot_note }}</span>
+    <span>{{ view.mark }}</span>
+  </footer>
+  <script>
+  (function () {
+    var btn = document.getElementById("theme-btn");
+    var toDark = {{ view.theme_to_dark|tojson }};
+    var toLight = {{ view.theme_to_light|tojson }};
+    function effective() {
+      var v = document.documentElement.getAttribute("data-theme");
+      if (v === "light" || v === "dark") return v;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function paint() {
+      var now = effective();
+      btn.textContent = now === "dark" ? "☀" : "☾";
+      btn.title = now === "dark" ? toLight : toDark;
+    }
+    btn.addEventListener("click", function () {
+      var next = effective() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      document.cookie = "kc_theme=" + next + ";path=/;max-age=31536000;samesite=lax";
+      paint();
+    });
+    paint();
+  })();
+  </script>
+</body>
+</html>

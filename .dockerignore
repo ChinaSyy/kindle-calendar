@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+*.pyc
+preview.png
+config.yaml
+kindle/*
+!kindle/dash.sh
+scripts/
+README.md
+render.yaml
+agent-tools/

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+preview.png
+config.yaml
+kindle/config.sh
+.env
+data/
+.mimosa/
+.claude/.profile-mounts.json
+.docker-config/

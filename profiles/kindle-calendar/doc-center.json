@@ -1,0 +1,243 @@
+{
+  "_generated": {
+    "version": 3,
+    "note": "本文件由 engine-gui 文档中心根据项目架构自动生成，可手工编辑（编辑后原样生效）；删除本文件后下次访问将按最新架构重新生成。",
+    "generatedAt": "2026-11-11T11:56:41.897Z",
+    "generator": "engine-gui doc-center 生成器（/dc/api/domains · /api/projects/:id/funcview）"
+  },
+  "names-map": {},
+  "module-docs": {
+    "domains": {
+      "台历配置": {
+        "name": "台历配置",
+        "layer": "核心域",
+        "related": "",
+        "fishbone": {
+          "spine": [
+            {
+              "code": "S1",
+              "name": "台历配置",
+              "desc": ""
+            }
+          ],
+          "upperRibs": [
+            {
+              "code": "U1-1",
+              "name": "内容源配置",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U1-2",
+              "name": "版面编排",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U1-3",
+              "name": "配置治理",
+              "desc": "",
+              "col": 0
+            }
+          ],
+          "lowerRibs": []
+        }
+      },
+      "内容供给": {
+        "name": "内容供给",
+        "layer": "核心域",
+        "related": "",
+        "fishbone": {
+          "spine": [
+            {
+              "code": "S2",
+              "name": "内容供给",
+              "desc": ""
+            }
+          ],
+          "upperRibs": [
+            {
+              "code": "U2-1",
+              "name": "数据聚合",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U2-2",
+              "name": "历法数据",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U2-3",
+              "name": "节假日数据",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U2-4",
+              "name": "页面渲染",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U2-5",
+              "name": "缓存协商",
+              "desc": "",
+              "col": 0
+            }
+          ],
+          "lowerRibs": []
+        }
+      },
+      "信息呈现": {
+        "name": "信息呈现",
+        "layer": "核心域",
+        "related": "",
+        "fishbone": {
+          "spine": [
+            {
+              "code": "S3",
+              "name": "信息呈现",
+              "desc": ""
+            }
+          ],
+          "upperRibs": [
+            {
+              "code": "U3-1",
+              "name": "今日信息展示",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-2",
+              "name": "周期预报展示",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-3",
+              "name": "月历展示",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-4",
+              "name": "黄历展示",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-5",
+              "name": "天气详情展示",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-6",
+              "name": "日程与倒计时展示",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-7",
+              "name": "页面导航",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U3-8",
+              "name": "设备双语",
+              "desc": "",
+              "col": 0
+            }
+          ],
+          "lowerRibs": []
+        }
+      },
+      "网站服务": {
+        "name": "网站服务",
+        "layer": "支撑域",
+        "related": "",
+        "fishbone": {
+          "spine": [
+            {
+              "code": "S4",
+              "name": "网站服务",
+              "desc": ""
+            }
+          ],
+          "upperRibs": [
+            {
+              "code": "U4-1",
+              "name": "首页门户",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U4-2",
+              "name": "接口阅读页",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U4-3",
+              "name": "图片承载页",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U4-4",
+              "name": "网页语言与明暗",
+              "desc": "",
+              "col": 0
+            }
+          ],
+          "lowerRibs": []
+        }
+      },
+      "设备运维": {
+        "name": "设备运维",
+        "layer": "支撑域",
+        "related": "",
+        "fishbone": {
+          "spine": [
+            {
+              "code": "S5",
+              "name": "设备运维",
+              "desc": ""
+            }
+          ],
+          "upperRibs": [
+            {
+              "code": "U5-1",
+              "name": "显示治理",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U5-2",
+              "name": "电源与网络管理",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U5-3",
+              "name": "拉取调度",
+              "desc": "",
+              "col": 0
+            },
+            {
+              "code": "U5-4",
+              "name": "脚本自更新",
+              "desc": "",
+              "col": 0
+            }
+          ],
+          "lowerRibs": []
+        }
+      }
+    },
+    "domainDetails": {}
+  }
+}
