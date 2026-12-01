@@ -28,6 +28,6 @@ if [ -f $HOME/kindle-calendar-phone.env ]; then
 fi
 
 termux-wake-lock
-echo '台历服务器启动中（端口 8080）'
+echo '台历服务器启动中（端口 8081）'
 echo 'Kindle 每小时来取一次页面；Ctrl+C 或关闭 Termux 停止'
-exec gunicorn --bind 0.0.0.0:8080 --workers 1 --threads 2 --timeout 120 server.app:app
+exec gunicorn --bind 0.0.0.0:8081 --workers 1 --threads 2 --timeout 120 server.app:app
