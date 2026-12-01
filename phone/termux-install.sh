@@ -18,7 +18,10 @@ pip install $PIP_MIRROR --no-cache-dir setuptools wheel
 pip install $PIP_MIRROR --no-cache-dir --no-build-isolation pyyaml
 
 echo '=== 安装其余 Python 依赖 ==='
-pip install $PIP_MIRROR --no-cache-dir flask requests tzdata oss2 lunar-python icalendar recurring-ical-events gunicorn
+pip install $PIP_MIRROR --no-cache-dir flask requests tzdata lunar-python icalendar recurring-ical-events gunicorn
+
+echo '=== 可选：oss2（仅管理端上传图片用；安卓上因 Rust 依赖装不上，跳过不影响日历） ==='
+pip install $PIP_MIRROR --no-cache-dir oss2 || echo 'oss2 安装失败，已跳过（日历功能不受影响）'
 
 echo '=== 准备数据目录与开机自启 ==='
 cd $HOME/kindle-calendar
