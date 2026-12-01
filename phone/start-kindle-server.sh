@@ -1,6 +1,12 @@
 #!/data/data/com.termux/files/usr/bin/sh
 # Kindle 天气台历服务器 - 启动脚本（手机端 Termux）
+# 幂等：重复运行会先停掉旧实例再启动
 cd $HOME/kindle-calendar
+
+# 清掉残留的旧实例，避免 8080 端口占用
+pkill -f gunicorn 2>/dev/null
+pkill -f 'server.app' 2>/dev/null
+sleep 1
 
 # ---- 非敏感默认配置（按需修改） ----
 export LOCATION_NAME='上海市杨浦区'
