@@ -8,6 +8,7 @@ import json
 import os
 import re
 import secrets
+import time
 from datetime import timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote
@@ -233,6 +234,10 @@ def create_app() -> Flask:
         if prefer_html(request.args.get("format"), request.headers.get("Accept")):
             return _html_page(render_health(info, _reading_lang(True)))
         return _machine_json(info)
+
+    @app.get("/api/v1/time")
+    def api_time():
+        return _machine_json({"time": int(time.time())})
 
     @app.get("/api/v1/dashboard.json")
     def dashboard_json():
